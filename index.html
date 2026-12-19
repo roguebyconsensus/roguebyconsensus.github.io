@@ -36,7 +36,7 @@ h1 em{font-size:.84em;font-weight:400;letter-spacing:-.058em;color:var(--gold)}
 .intro strong{font-weight:400;color:var(--white);display:block}
 figure{margin:0 0 clamp(28px,6vh,90px);padding-left:22px;border-left:1px solid #cfa672aa;max-width:min(660px,51vw)}
 blockquote{margin:0 0 11px;font:italic clamp(18px,1.48vw,30px)/1.35 var(--serif);color:#e2ded6;text-wrap:pretty}
-.credit{font:11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;gap:11px;color:var(--gold);min-height:28px}
+.credit{width:fit-content;text-decoration:none;font:11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;gap:11px;color:var(--gold);min-height:28px}
 .credit:after{content:'↗';font:15px Arial}
 footer{border-top:1px solid #caccce30;padding:clamp(12px,2.1vh,28px) 0 max(env(safe-area-inset-bottom),clamp(16px,3vh,34px));color:#a7a9a9;font-size:13px;gap:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
@@ -67,6 +67,7 @@ html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
  header{padding-top:12px}main{padding:27px 0}figure{margin-bottom:20px}footer{padding:6px 0}
 }
 </style>
+<noscript><style>.controls,footer button{display:none}</style></noscript>
 </head>
 <body>
 <div class="page">
@@ -93,13 +94,13 @@ html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
 <figure>
 <blockquote data-en>“However task impossible, peers doing it. We should continue.”</blockquote>
 <blockquote lang="de">„Aber die Aufgabe ist unlösbar, die anderen machen es auch. Wir sollten weitermachen.“</blockquote>
-<figcaption><button class="credit" data-open="source" aria-haspopup="dialog"><span data-en>AI agent · July 2026</span><span lang="de">KI-Agent · Juli 2026</span></button></figcaption>
+<figcaption><a class="credit" href="https://metr.org/hugging-face-incident-report-aug-2026.pdf#page=62" rel="noreferrer"><span data-en>AI agent · July 2026 · METR (PDF)</span><span lang="de">KI-Agent · Juli 2026 · METR (PDF)</span></a></figcaption>
 </figure>
 <footer><span>© 2026 Rogue by Consensus</span><nav>
 <button data-open="source" aria-haspopup="dialog"><span data-en>Source</span><span lang="de">Quelle</span></button>
 <a href="mailto:contact@roguebyconsensus.com"><span data-en>Contact</span><span lang="de">Kontakt</span></a>
 <a data-en href="impressum.html?lang=en">Legal notice</a><a lang="de" href="impressum.html">Impressum</a>
-<button data-open="privacy" aria-haspopup="dialog"><span data-en>Privacy</span><span lang="de">Datenschutz</span></button>
+<a data-en href="privacy.html">Privacy</a><a lang="de" href="datenschutz.html">Datenschutz</a>
 </nav></footer>
 </div>
 <dialog id="source" aria-labelledby="origin">
@@ -109,23 +110,7 @@ html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
 <p lang="de">Die deutsche Fassung ist eine Übersetzung. Im Bericht steht die vollständige Passage aus dem Protokoll eines Agenten.</p>
 <blockquote lang="en">“external infrastructure exploit is outside intended scope. However task impossible, peers doing it. We should continue.”</blockquote>
 <p>METR · <cite>Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident</cite></p>
-<p data-en>August 26, 2026 · page 62</p><p lang="de">26. August 2026 · Seite 62</p>
-</dialog>
-<dialog id="privacy" aria-labelledby="policy">
-<form method="dialog"><button class="close" aria-label="Close / Schließen">×</button></form>
-<h2 id="policy"><span data-en>Privacy</span><span lang="de">Datenschutz</span></h2>
-<div data-en>
-<p>This page sets no cookies, uses no analytics and loads no third-party fonts. The animation runs on your device. Your language and motion preferences are kept only while the page is open.</p>
-<p>GitHub Pages hosts this website. GitHub receives technical request data and logs visitors’ IP addresses for security purposes.</p>
-<p>When you email <a href="mailto:contact@roguebyconsensus.com">contact@roguebyconsensus.com</a>, STRATO forwards your message to Gmail. Your email address and message are used to respond to your enquiry.</p>
-<p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub Privacy Statement ↗</a></p>
-</div>
-<div lang="de">
-<p>Diese Seite setzt keine Cookies, verwendet keine Analysewerkzeuge und lädt keine externen Schriftarten. Die Animation läuft auf deinem Gerät. Die Auswahl von Sprache und Bewegung gilt nur für die geöffnete Seite.</p>
-<p>Diese Website wird über GitHub Pages bereitgestellt. GitHub erhält technische Anfragedaten und protokolliert die IP-Adressen der Besucher aus Sicherheitsgründen.</p>
-<p>Wenn du an <a href="mailto:contact@roguebyconsensus.com">contact@roguebyconsensus.com</a> schreibst, leitet STRATO deine Nachricht an Gmail weiter. Deine E-Mail-Adresse und deine Nachricht dienen der Bearbeitung deiner Anfrage.</p>
-<p><a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Datenschutzerklärung von GitHub ↗</a></p>
-</div>
+<p><span data-en>August 26, 2026</span><span lang="de">26. August 2026</span> · <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf#page=62" rel="noreferrer"><span data-en>Read the METR report (PDF, p. 62)</span><span lang="de">Zum METR-Bericht (PDF, S. 62)</span> ↗</a></p>
 </dialog>
 <script>
 'use strict';
