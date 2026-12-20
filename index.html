@@ -73,6 +73,25 @@ footer.high{position:absolute;top:clamp(22px,5vh,66px);right:calc(var(--pad) + 1
 @media(max-height:600px) and (min-aspect-ratio:1/1) and (min-width:701px){
  footer.high{top:12px}
 }
+/* Scale the type together while keeping controls legible. */
+:root{--scale:1;--headline:min(11.6vw,19svh);--copy:min(2.05vw,3.55svh)}
+h1{font-size:max(46px,calc(var(--headline)*var(--scale)))}
+.intro,blockquote,.imperative{font-size:max(16px,calc(var(--copy)*var(--scale)))}
+.intro{line-height:1.38}
+figure{max-width:54vw}
+footer,.language{font-size:clamp(13px,1.05vw,20px)}
+@media(max-aspect-ratio:1/1),(max-width:700px){
+ :root{--headline:18.6vw;--copy:min(5.6vw,3.2svh)}
+ figure{max-width:100%}
+ main{padding-block:clamp(50px,14svh,260px) 3svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--headline:15svh;--copy:4svh}
+ header{padding-top:6px}
+ main{padding-block:10px}
+ figure{max-width:85vw;margin-bottom:8px}
+ footer.high{top:6px}
+}
 </style>
 <noscript><style>.controls{display:none}</style></noscript>
 </head>
@@ -114,8 +133,21 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=reduce.matches, elapsed=0, last=0, frame;
 const legal=document.querySelector('footer');
 function placeLegal(){
+ const page=legal.parentElement,title=document.querySelector('h1');
+ const setScale=value=>root.style.setProperty('--scale',value);
+ const fits=()=>page.offsetHeight<=innerHeight && title.scrollWidth<=title.clientWidth+1;
  legal.classList.remove('high');
- if(legal.getBoundingClientRect().bottom+scrollY>innerHeight+1)legal.classList.add('high');
+ setScale(.86);
+ if(!fits())legal.classList.add('high');
+ let low=.6,high=1;
+ setScale(high);
+ if(fits())return;
+ for(let i=0;i<8;i++){
+   const mid=(low+high)/2;
+   setScale(mid);
+   if(fits())low=mid;else high=mid;
+ }
+ setScale(low);
 }
 window.addEventListener('resize',placeLegal);
 document.fonts.ready.then(placeLegal);
