@@ -56,6 +56,23 @@ html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
 @media(max-height:600px) and (min-aspect-ratio:1/1) and (min-width:701px){
  header{padding-top:12px}main{padding:27px 0}figure{margin-bottom:20px}footer{padding:6px 0}
 }
+main{padding-block:clamp(22px,5svh,85px)}
+figure{margin-bottom:clamp(12px,2.4svh,44px)}
+footer{color:#d4d3cf;font-size:14px;padding-block:4px max(10px,env(safe-area-inset-bottom))}
+footer a{text-decoration:underline;text-decoration-color:#e5bc8688}
+footer.high{position:absolute;top:clamp(22px,5vh,66px);right:calc(var(--pad) + 115px);padding:0}
+@media (max-aspect-ratio:1/1),(max-width:700px){
+ main{padding-block:clamp(86px,19svh,360px) 28px}
+ footer.high{top:20px;right:calc(var(--pad) + 96px)}
+ footer nav{gap:0 12px}
+ footer{font-size:13px}
+}
+@media(max-width:399px){
+ footer.high{top:65px;right:var(--pad)}
+}
+@media(max-height:600px) and (min-aspect-ratio:1/1) and (min-width:701px){
+ footer.high{top:12px}
+}
 </style>
 <noscript><style>.controls{display:none}</style></noscript>
 </head>
@@ -95,8 +112,16 @@ const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=reduce.matches, elapsed=0, last=0, frame;
+const legal=document.querySelector('footer');
+function placeLegal(){
+ legal.classList.remove('high');
+ if(legal.getBoundingClientRect().bottom+scrollY>innerHeight+1)legal.classList.add('high');
+}
+window.addEventListener('resize',placeLegal);
+document.fonts.ready.then(placeLegal);
 function language(code){
   root.lang=code;
+  placeLegal();
   for(const name of ['en','de']) $(name).setAttribute('aria-pressed',String(code===name));
 }
 for(const code of ['en','de']) $(code).onclick=()=>language(code);
