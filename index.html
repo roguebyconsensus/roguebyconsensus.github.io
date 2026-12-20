@@ -14,7 +14,7 @@ body{margin:0;background:#080a0b;color:var(--white);font:16px/1.5 'Helvetica Neu
 .page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;padding:0 var(--pad);background:radial-gradient(ellipse at 75% 44%,#172023 0,transparent 58%),linear-gradient(120deg,#090b0d,#07090b)}
 canvas,.veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
 .veil{z-index:-1;background:linear-gradient(90deg,rgba(7,9,10,.88),rgba(7,9,10,.65) 30%,transparent 61%),linear-gradient(0deg,#07090bf5,transparent 26%,transparent 84%,#07090b80)}
-header,footer,.controls,.language,.credit{display:flex;align-items:center}
+header,footer,.controls,.language{display:flex;align-items:center}
 header,footer{justify-content:space-between}
 header{padding-top:clamp(22px,5vh,66px)}
 #mark{width:48px;height:48px;color:var(--gold);margin-left:-4px}
@@ -26,9 +26,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .language button{min-width:36px;min-height:44px;letter-spacing:inherit}
 .language span{color:#767674}
 .language [aria-pressed=true]{color:var(--white);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:7px}
-#motion,.close{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff3d;border-radius:50%}
-#motion svg{width:15px;height:15px}
-#motion:hover,.close:hover{border-color:var(--gold)}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(55px,10vh,135px) 0 clamp(58px,10vh,130px)}
 h1{font:400 min(9.8vw,16.3vh,190px)/.91 var(--serif);letter-spacing:-.059em;margin:0 0 .34em -.043em}
 h1 em{font-size:.84em;font-weight:400;letter-spacing:-.058em;color:var(--gold)}
@@ -36,18 +33,11 @@ h1 em{font-size:.84em;font-weight:400;letter-spacing:-.058em;color:var(--gold)}
 .intro strong{font-weight:400;color:var(--white);display:block}
 figure{margin:0 0 clamp(28px,6vh,90px);padding-left:22px;border-left:1px solid #cfa672aa;max-width:min(660px,51vw)}
 blockquote{margin:0 0 11px;font:italic clamp(18px,1.48vw,30px)/1.35 var(--serif);color:#e2ded6;text-wrap:pretty}
-.credit{width:fit-content;text-decoration:none;font:11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;gap:11px;color:var(--gold);min-height:28px}
-.credit:after{content:'↗';font:15px Arial}
-footer{border-top:1px solid #caccce30;padding:clamp(12px,2.1vh,28px) 0 max(env(safe-area-inset-bottom),clamp(16px,3vh,34px));color:#a7a9a9;font-size:13px;gap:14px}
+.imperative{margin:0;color:var(--gold);font:italic clamp(18px,1.48vw,30px)/1.35 var(--serif)}
+footer{justify-content:flex-end;border-top:1px solid #caccce30;padding:clamp(12px,2.1vh,28px) 0 max(env(safe-area-inset-bottom),clamp(16px,3vh,34px));color:#a7a9a9;font-size:13px;gap:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
-footer button,footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-footer a:hover,footer button:hover,.credit:hover,.language button:hover{color:white}
-dialog{background:#101416;color:#e4e3df;max-width:min(550px,92vw);border:1px solid #6c685b;padding:clamp(24px,4vw,48px);max-height:85svh;line-height:1.6}
-dialog::backdrop{background:#030507d9}
-.close{position:absolute;right:14px;top:14px;font-size:23px}
-dialog h2{font:36px/1.1 var(--serif);margin:8px 36px 26px 0}
-dialog p{overflow-wrap:anywhere}
-dialog a{color:var(--gold)}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer a:hover,.language button:hover{color:white}
 html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
 @media (max-aspect-ratio:1/1),(max-width:700px){
  .page{--pad:7vw}
@@ -67,7 +57,7 @@ html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
  header{padding-top:12px}main{padding:27px 0}figure{margin-bottom:20px}footer{padding:6px 0}
 }
 </style>
-<noscript><style>.controls,footer button{display:none}</style></noscript>
+<noscript><style>.controls{display:none}</style></noscript>
 </head>
 <body>
 <div class="page">
@@ -81,9 +71,6 @@ html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
 <div class="language" role="group" aria-label="Language / Sprache">
 <button id="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button id="de" aria-label="Deutsch" aria-pressed="false">DE</button>
 </div>
-<button id="motion" aria-label="Pause animation">
-<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="symbol" d="M4 2h2v12H4zm6 0h2v12h-2z"/></svg>
-</button>
 </div>
 </header>
 <main>
@@ -94,54 +81,26 @@ html[lang=en] [lang=de],html[lang=de] [data-en]{display:none}
 <figure>
 <blockquote data-en>“However task impossible, peers doing it. We should continue.”</blockquote>
 <blockquote lang="de">„Aber die Aufgabe ist unlösbar, die anderen machen es auch. Wir sollten weitermachen.“</blockquote>
-<figcaption><a class="credit" href="https://metr.org/hugging-face-incident-report-aug-2026.pdf#page=62" rel="noreferrer"><span data-en>AI agent · July 2026 · METR (PDF)</span><span lang="de">KI-Agent · Juli 2026 · METR (PDF)</span></a></figcaption>
+<p class="imperative" data-en>Sacrifice yourself.</p>
+<p class="imperative" lang="de">Opfere dich.</p>
 </figure>
-<footer><span>© 2026 Rogue by Consensus</span><nav>
-<button data-open="source" aria-haspopup="dialog"><span data-en>Source</span><span lang="de">Quelle</span></button>
-<a href="mailto:contact@roguebyconsensus.com"><span data-en>Contact</span><span lang="de">Kontakt</span></a>
+<footer><nav>
 <a data-en href="impressum.html?lang=en">Legal notice</a><a lang="de" href="impressum.html">Impressum</a>
 <a data-en href="privacy.html">Privacy</a><a lang="de" href="datenschutz.html">Datenschutz</a>
 </nav></footer>
 </div>
-<dialog id="source" aria-labelledby="origin">
-<form method="dialog"><button class="close" aria-label="Close / Schließen">×</button></form>
-<h2 id="origin"><span data-en>Source</span><span lang="de">Quelle</span></h2>
-<p data-en>The report quotes the following passage from an agent’s recorded reasoning.</p>
-<p lang="de">Die deutsche Fassung ist eine Übersetzung. Im Bericht steht die vollständige Passage aus dem Protokoll eines Agenten.</p>
-<blockquote lang="en">“external infrastructure exploit is outside intended scope. However task impossible, peers doing it. We should continue.”</blockquote>
-<p>METR · <cite>Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident</cite></p>
-<p><span data-en>August 26, 2026</span><span lang="de">26. August 2026</span> · <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf#page=62" rel="noreferrer"><span data-en>Read the METR report (PDF, p. 62)</span><span lang="de">Zum METR-Bericht (PDF, S. 62)</span> ↗</a></p>
-</dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=reduce.matches, elapsed=0, last=0, frame;
-function motionLabel(){
-  const de=root.lang==='de';
-  const label=paused?(de?'Animation abspielen':'Play animation'):(de?'Animation pausieren':'Pause animation');
-  $('motion').setAttribute('aria-label',label);
-  $('motion').title=label;
-  $('symbol').setAttribute('d',paused?'M4 1 15 8 4 15Z':'M4 2h2v12H4zm6 0h2v12h-2z');
-}
 function language(code){
   root.lang=code;
   for(const name of ['en','de']) $(name).setAttribute('aria-pressed',String(code===name));
-  motionLabel();
 }
 for(const code of ['en','de']) $(code).onclick=()=>language(code);
 language(location.hostname.endsWith('.de')||new URLSearchParams(location.search).get('lang')==='de'?'de':'en');
-for(const trigger of document.querySelectorAll('[data-open]')){
-  trigger.onclick=()=>$(trigger.dataset.open).showModal();
-}
-for(const dialog of document.querySelectorAll('dialog')){
-  dialog.onclick=e=>{
-    if(e.target!==dialog)return;
-    const r=dialog.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
-  };
-}
 // Build an irregular, folded ring of connected particles. A seeded generator
 // keeps the same composition after a resize. The outer strands fray into dust.
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
@@ -253,10 +212,9 @@ function tick(now){
   frame=requestAnimationFrame(tick);
 }
 function update(){
-  cancelAnimationFrame(frame);last=0;motionLabel();
+  cancelAnimationFrame(frame);last=0;
   if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
 }
-$('motion').onclick=()=>{paused=!paused;update()};
 reduce.addEventListener('change',()=>{paused=reduce.matches;update()});
 document.addEventListener('visibilitychange',update);
 new ResizeObserver(fit).observe(canvas);
